@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id        Int      @id @default(autoincrement())
+  title     String
+  summary   String
+  tags      String[]
+  repoUrl   String?
+  liveUrl   String?
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Skill {
+  id       Int    @id @default(autoincrement())
+  name     String @unique
+  category String
+  level    Int    // 0-100
+}
+
+model Certification {
+  id            Int      @id @default(autoincrement())
+  name          String
+  issuer        String
+  issuedAt      DateTime
+  credentialUrl String?
+}
